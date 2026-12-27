@@ -284,7 +284,7 @@ function count(src){
  if(st!=='run')return;
  var e=performance.now()-t0;if(e>=secs*1000){finish();return}
  clicks.push(e);inputs[src]=(inputs[src]||0)+1;
- setMsgPad('<div class="big">'+clicks.length+'</div><div class="s">계속 누르세요!</div>');
+ var bg=pad.querySelector('.big');if(bg){bg.textContent=clicks.length}else{setMsgPad('<div class="big">'+clicks.length+'</div><div class="s">계속 누르세요!</div>')}$('hCount').textContent=clicks.length;
 }
 function bins(){var n=secs===1?10:secs,w=secs===1?100:1000,a=[];for(var i=0;i<n;i++)a.push(0);clicks.forEach(function(c){var i=Math.min(n-1,Math.floor(c/w));a[i]++});return a}
 function groupBins(a){var g=Math.ceil(a.length/12);if(g<=1)return a;var o=[];for(var i=0;i<a.length;i+=g){var s=0;for(var j=i;j<Math.min(a.length,i+g);j++)s+=a[j];o.push(s)}return o}
@@ -323,7 +323,7 @@ function showResult(){var r=lastRes;if(!r)return;var anom=r.cps>25;var g=grade(r
    else if(x.ok)rk.textContent='✅ '+x.nick+' 님의 기록이 랭킹에 등록됐어요!';
    else rk.textContent='랭킹 등록에 실패했어요. 잠시 후 다시 시도해 주세요.';
    if(board)board.refresh();if(mboard)mboard.refresh()})
- }else if(r.secs===10&&anom){rk.innerHTML='<span class="warn">비정상 기록</span>은 랭킹에 등록되지 않아요.'}
+ }else if(anom){rk.innerHTML='<span class="warn">비정상 기록</span>은 랭킹과 개인 기록에 저장되지 않아요.'}
  else if(r.secs!==10){rk.textContent='랭킹은 10초 모드만 등록돼요. 이 기록은 내 브라우저에만 저장됩니다.'}
 }
 function closeRes(){$('resModal').classList.remove('show')}
